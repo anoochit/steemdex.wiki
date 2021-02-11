@@ -15,4 +15,32 @@ Installation
  * In the Arduino IDE go to Sketch > Include Library > Add .ZIP Library... and select the file you just download.
  * Now you can edit [STEEMDEX firmware](https://github.com/anoochit/steemdex/tree/main/firmware)
 
- 
+How to change your shortcut key
+
+After you already have installed an ESP32-BLE-Keyboard library, you can edit firmware. The code is has a basic pattern to send a key via BLE for example button 01 sends a keystroke ALT+F1.
+
+```c
+    if (digitalRead(buttonPin01) == HIGH) {
+      //If the button pin is pressed (since it is pulled down, it is pressed when it is high
+      if (oldPinState01 == LOW) {
+        //if the old Pin state was LOW and the button pin is HIGH than...
+        //send key stroke
+        bleKeyboard.press(KEY_LEFT_ALT);
+        bleKeyboard.press(KEY_F1);
+        Serial.println("Button 1 pressed");
+        delay(100);
+        bleKeyboard.releaseAll();
+      }
+      oldPinState01 = HIGH;
+    } else {
+      oldPinState01 = LOW;
+    }
+```
+
+You might change a keystroke in this line for example sends a keystroke ALT+F13.
+
+```c
+    bleKeyboard.press(KEY_LEFT_ALT);
+    bleKeyboard.press(KEY_F13);
+```
+
